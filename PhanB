@@ -1,0 +1,9 @@
+Phần B - So sánh và lựa chọn
+
+    Giải pháp 1 (load List + saveAll) dễ làm nhưng tốn nhiều RAM vì phải đưa 50.000 entity lên bộ nhớ. Ngoài ra Hibernate có thể sinh nhiều câu SQL UPDATE nên xử lý chậm hơn.
+
+    Giải pháp 2 (@Modifying + @Query) update trực tiếp trong Database nên ít tốn RAM, thường chỉ cần 1 câu SQL UPDATE và tốc độ nhanh hơn. Tuy nhiên cần chú ý đồng bộ Persistence Context bằng:
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+
+    Với 50.000 sản phẩm, nên chọn Giải pháp 2 vì tối ưu hiệu năng và phù hợp cập nhật hàng loạt.

@@ -1,0 +1,52 @@
+Phân tích & Đề xuất
+1. Input / Output
+
+    Input từ Controller truyền xuống Service:
+
+    category
+    discountPercentage
+
+    Ví dụ:
+
+        category = "Điện thoại"
+        discountPercentage = 10
+
+        Output mong đợi:
+
+        Số lượng sản phẩm ACTIVE đã được cập nhật giá
+
+    Ví dụ:
+
+        Đã cập nhật giảm giá cho 120 sản phẩm
+
+        Nếu lỗi:
+
+        % giảm giá không hợp lệ
+        Không tìm thấy sản phẩm nào để cập nhật
+
+2. Đề xuất 2 giải pháp
+
+    Giải pháp 1: Lấy List entity lên RAM rồi cập nhật
+
+        Dùng:
+
+        findByCategoryAndStatus(category, "ACTIVE")
+
+        Sau đó lặp qua từng sản phẩm:
+
+        newPrice = oldPrice - (oldPrice * discountPercentage / 100)
+
+        Cuối cùng dùng Dirty Checking hoặc saveAll().
+
+        Cách này dễ hiểu nhưng không phù hợp khi có 50.000 sản phẩm vì tốn RAM và chậm.
+
+    Giải pháp 2: Dùng Custom Query UPDATE trực tiếp
+
+        Dùng:
+
+        @Modifying
+        @Query
+
+        để update trực tiếp trong Database.
+
+        Cách này phù hợp hơn vì không cần load 50.000 entity lên RAM.
